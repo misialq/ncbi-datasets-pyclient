@@ -1,6 +1,6 @@
 [project]
 name = "ncbi-datasets-pyclient"
-version = "v18.41.1"
+version = "v18.42.0"
 description = "NCBI Datasets API"
 authors = [
   {name = "NCBI", email = "help@ncbi.nlm.nih.gov"},

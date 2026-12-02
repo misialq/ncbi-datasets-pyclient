@@ -31,6 +31,7 @@ class Ncbiprotddv2RedundancyLevel(str, Enum):
     LOW = 'LOW'
     MEDIUM = 'MEDIUM'
     HIGH = 'HIGH'
+    NON_IDENTICAL = 'NON_IDENTICAL'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

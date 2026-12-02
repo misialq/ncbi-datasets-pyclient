@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **cds_fasta** | [**V2DownloadSummaryFileSummary**](V2DownloadSummaryFileSummary.md) |  | [optional] 
 **sequence_report** | [**V2DownloadSummaryFileSummary**](V2DownloadSummaryFileSummary.md) |  | [optional] 
 **annotation_report** | [**V2DownloadSummaryFileSummary**](V2DownloadSummaryFileSummary.md) |  | [optional] 
+**feature_report** | [**V2DownloadSummaryFileSummary**](V2DownloadSummaryFileSummary.md) |  | [optional] 
 
 ## Example
 

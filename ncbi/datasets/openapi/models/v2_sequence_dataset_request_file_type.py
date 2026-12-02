@@ -30,7 +30,7 @@ class V2SequenceDatasetRequestFileType(str, Enum):
     FASTA = 'FASTA'
     GBFF = 'GBFF'
     DATASET_REPORT = 'DATASET_REPORT'
-    ANNOTATION_REPORT = 'ANNOTATION_REPORT'
+    FEATURE_REPORT = 'FEATURE_REPORT'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

@@ -37,7 +37,8 @@ class V2DownloadSummaryAvailableFiles(BaseModel):
     cds_fasta: Optional[V2DownloadSummaryFileSummary] = None
     sequence_report: Optional[V2DownloadSummaryFileSummary] = None
     annotation_report: Optional[V2DownloadSummaryFileSummary] = None
-    __properties: ClassVar[List[str]] = ["all_genomic_fasta", "genome_gff", "genome_gbff", "rna_fasta", "prot_fasta", "genome_gtf", "cds_fasta", "sequence_report", "annotation_report"]
+    feature_report: Optional[V2DownloadSummaryFileSummary] = None
+    __properties: ClassVar[List[str]] = ["all_genomic_fasta", "genome_gff", "genome_gbff", "rna_fasta", "prot_fasta", "genome_gtf", "cds_fasta", "sequence_report", "annotation_report", "feature_report"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -105,6 +106,9 @@ class V2DownloadSummaryAvailableFiles(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of annotation_report
         if self.annotation_report:
             _dict['annotation_report'] = self.annotation_report.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of feature_report
+        if self.feature_report:
+            _dict['feature_report'] = self.feature_report.to_dict()
         return _dict
 
     @classmethod
@@ -125,7 +129,8 @@ class V2DownloadSummaryAvailableFiles(BaseModel):
             "genome_gtf": V2DownloadSummaryFileSummary.from_dict(obj["genome_gtf"]) if obj.get("genome_gtf") is not None else None,
             "cds_fasta": V2DownloadSummaryFileSummary.from_dict(obj["cds_fasta"]) if obj.get("cds_fasta") is not None else None,
             "sequence_report": V2DownloadSummaryFileSummary.from_dict(obj["sequence_report"]) if obj.get("sequence_report") is not None else None,
-            "annotation_report": V2DownloadSummaryFileSummary.from_dict(obj["annotation_report"]) if obj.get("annotation_report") is not None else None
+            "annotation_report": V2DownloadSummaryFileSummary.from_dict(obj["annotation_report"]) if obj.get("annotation_report") is not None else None,
+            "feature_report": V2DownloadSummaryFileSummary.from_dict(obj["feature_report"]) if obj.get("feature_report") is not None else None
         })
         return _obj
 
