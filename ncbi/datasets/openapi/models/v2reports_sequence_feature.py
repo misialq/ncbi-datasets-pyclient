@@ -38,7 +38,8 @@ class V2reportsSequenceFeature(BaseModel):
     parent_feature_id: Optional[StrictInt] = None
     has_children: Optional[StrictBool] = None
     database_cross_references: Optional[List[V2reportsDatabaseReference]] = None
-    __properties: ClassVar[List[str]] = ["accession", "feature_type", "location", "qualifiers", "feature_id", "parent_feature_id", "has_children", "database_cross_references"]
+    total_length: Optional[StrictInt] = None
+    __properties: ClassVar[List[str]] = ["accession", "feature_type", "location", "qualifiers", "feature_id", "parent_feature_id", "has_children", "database_cross_references", "total_length"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -113,7 +114,8 @@ class V2reportsSequenceFeature(BaseModel):
             "feature_id": obj.get("feature_id"),
             "parent_feature_id": obj.get("parent_feature_id"),
             "has_children": obj.get("has_children"),
-            "database_cross_references": [V2reportsDatabaseReference.from_dict(_item) for _item in obj["database_cross_references"]] if obj.get("database_cross_references") is not None else None
+            "database_cross_references": [V2reportsDatabaseReference.from_dict(_item) for _item in obj["database_cross_references"]] if obj.get("database_cross_references") is not None else None,
+            "total_length": obj.get("total_length")
         })
         return _obj
 

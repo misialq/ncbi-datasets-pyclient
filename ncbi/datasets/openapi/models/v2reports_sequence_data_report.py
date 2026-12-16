@@ -50,7 +50,7 @@ class V2reportsSequenceDataReport(BaseModel):
     molecule_type: Optional[V2reportsMoleculeType] = V2reportsMoleculeType.MOLECULE_TYPE_UNSPECIFIED
     sequencing_method: Optional[V2reportsSequenceDataReportSequencingMethod] = V2reportsSequenceDataReportSequencingMethod.SEQUENCING_METHOD_UNKNOWN
     completeness: Optional[V2reportsSequenceDataReportCompleteness] = V2reportsSequenceDataReportCompleteness.COMPLETENESS_UNKNOWN
-    database_provider: Optional[StrictStr] = None
+    source_database: Optional[StrictStr] = None
     description: Optional[StrictStr] = None
     source_mrna: Optional[StrictStr] = None
     tax_id: Optional[StrictInt] = None
@@ -65,7 +65,7 @@ class V2reportsSequenceDataReport(BaseModel):
     topology: Optional[V2reportsSequenceDataReportTopologyType] = V2reportsSequenceDataReportTopologyType.NOT_SET
     protein_name_evidence: Optional[V2reportsProteinNameEvidence] = None
     sequence_status: Optional[V2reportsSequenceDataReportSequenceStatus] = V2reportsSequenceDataReportSequenceStatus.SEQUENCE_STATUS_UNKNOWN
-    __properties: ClassVar[List[str]] = ["accession", "organism_name", "curator_common_name", "length", "chromosome_name", "update_date", "units", "molecule_type", "sequencing_method", "completeness", "database_provider", "description", "source_mrna", "tax_id", "submissions", "references", "bioproject_accession", "biosample_accessions", "origin_type", "infraspecific_modifiers", "sample_info", "genome_type", "topology", "protein_name_evidence", "sequence_status"]
+    __properties: ClassVar[List[str]] = ["accession", "organism_name", "curator_common_name", "length", "chromosome_name", "update_date", "units", "molecule_type", "sequencing_method", "completeness", "source_database", "description", "source_mrna", "tax_id", "submissions", "references", "bioproject_accession", "biosample_accessions", "origin_type", "infraspecific_modifiers", "sample_info", "genome_type", "topology", "protein_name_evidence", "sequence_status"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -149,7 +149,7 @@ class V2reportsSequenceDataReport(BaseModel):
             "molecule_type": obj.get("molecule_type") if obj.get("molecule_type") is not None else V2reportsMoleculeType.MOLECULE_TYPE_UNSPECIFIED,
             "sequencing_method": obj.get("sequencing_method") if obj.get("sequencing_method") is not None else V2reportsSequenceDataReportSequencingMethod.SEQUENCING_METHOD_UNKNOWN,
             "completeness": obj.get("completeness") if obj.get("completeness") is not None else V2reportsSequenceDataReportCompleteness.COMPLETENESS_UNKNOWN,
-            "database_provider": obj.get("database_provider"),
+            "source_database": obj.get("source_database"),
             "description": obj.get("description"),
             "source_mrna": obj.get("source_mrna"),
             "tax_id": obj.get("tax_id"),

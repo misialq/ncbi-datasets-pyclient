@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **parent_feature_id** | **int** |  | [optional] 
 **has_children** | **bool** |  | [optional] 
 **database_cross_references** | [**List[V2reportsDatabaseReference]**](V2reportsDatabaseReference.md) |  | [optional] 
+**total_length** | **int** |  | [optional] 
 
 ## Example
 

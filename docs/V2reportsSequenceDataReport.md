@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **molecule_type** | [**V2reportsMoleculeType**](V2reportsMoleculeType.md) |  | [optional] [default to V2reportsMoleculeType.MOLECULE_TYPE_UNSPECIFIED]
 **sequencing_method** | [**V2reportsSequenceDataReportSequencingMethod**](V2reportsSequenceDataReportSequencingMethod.md) |  | [optional] [default to V2reportsSequenceDataReportSequencingMethod.SEQUENCING_METHOD_UNKNOWN]
 **completeness** | [**V2reportsSequenceDataReportCompleteness**](V2reportsSequenceDataReportCompleteness.md) |  | [optional] [default to V2reportsSequenceDataReportCompleteness.COMPLETENESS_UNKNOWN]
-**database_provider** | **str** |  | [optional] 
+**source_database** | **str** |  | [optional] 
 **description** | **str** |  | [optional] 
 **source_mrna** | **str** |  | [optional] 
 **tax_id** | **int** |  | [optional] 

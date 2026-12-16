@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from ncbi.datasets.openapi.models.v2reports_sequence_feature_location_coordinate_status import V2reportsSequenceFeatureLocationCoordinateStatus
 from ncbi.datasets.openapi.models.v2reports_sequence_feature_location_strand import V2reportsSequenceFeatureLocationStrand
@@ -29,13 +29,14 @@ class V2reportsSequenceFeatureLocationInterval(BaseModel):
     """
     V2reportsSequenceFeatureLocationInterval
     """ # noqa: E501
-    var_from: Optional[StrictInt] = Field(default=None, alias="from")
-    to: Optional[StrictInt] = None
+    begin: Optional[StrictInt] = None
+    end: Optional[StrictInt] = None
     strand: Optional[V2reportsSequenceFeatureLocationStrand] = V2reportsSequenceFeatureLocationStrand.STRAND_UNKNOWN
-    from_status: Optional[V2reportsSequenceFeatureLocationCoordinateStatus] = None
-    to_status: Optional[V2reportsSequenceFeatureLocationCoordinateStatus] = None
+    begin_status: Optional[V2reportsSequenceFeatureLocationCoordinateStatus] = None
+    end_status: Optional[V2reportsSequenceFeatureLocationCoordinateStatus] = None
     accession: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["from", "to", "strand", "from_status", "to_status", "accession"]
+    length: Optional[StrictInt] = None
+    __properties: ClassVar[List[str]] = ["begin", "end", "strand", "begin_status", "end_status", "accession", "length"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -76,12 +77,12 @@ class V2reportsSequenceFeatureLocationInterval(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of from_status
-        if self.from_status:
-            _dict['from_status'] = self.from_status.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of to_status
-        if self.to_status:
-            _dict['to_status'] = self.to_status.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of begin_status
+        if self.begin_status:
+            _dict['begin_status'] = self.begin_status.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of end_status
+        if self.end_status:
+            _dict['end_status'] = self.end_status.to_dict()
         return _dict
 
     @classmethod
@@ -94,12 +95,13 @@ class V2reportsSequenceFeatureLocationInterval(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "from": obj.get("from"),
-            "to": obj.get("to"),
+            "begin": obj.get("begin"),
+            "end": obj.get("end"),
             "strand": obj.get("strand") if obj.get("strand") is not None else V2reportsSequenceFeatureLocationStrand.STRAND_UNKNOWN,
-            "from_status": V2reportsSequenceFeatureLocationCoordinateStatus.from_dict(obj["from_status"]) if obj.get("from_status") is not None else None,
-            "to_status": V2reportsSequenceFeatureLocationCoordinateStatus.from_dict(obj["to_status"]) if obj.get("to_status") is not None else None,
-            "accession": obj.get("accession")
+            "begin_status": V2reportsSequenceFeatureLocationCoordinateStatus.from_dict(obj["begin_status"]) if obj.get("begin_status") is not None else None,
+            "end_status": V2reportsSequenceFeatureLocationCoordinateStatus.from_dict(obj["end_status"]) if obj.get("end_status") is not None else None,
+            "accession": obj.get("accession"),
+            "length": obj.get("length")
         })
         return _obj
 

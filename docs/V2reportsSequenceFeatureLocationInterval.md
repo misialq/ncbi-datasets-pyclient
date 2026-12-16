@@ -5,12 +5,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**var_from** | **int** |  | [optional] 
-**to** | **int** |  | [optional] 
+**begin** | **int** |  | [optional] 
+**end** | **int** |  | [optional] 
 **strand** | [**V2reportsSequenceFeatureLocationStrand**](V2reportsSequenceFeatureLocationStrand.md) |  | [optional] [default to V2reportsSequenceFeatureLocationStrand.STRAND_UNKNOWN]
-**from_status** | [**V2reportsSequenceFeatureLocationCoordinateStatus**](V2reportsSequenceFeatureLocationCoordinateStatus.md) |  | [optional] 
-**to_status** | [**V2reportsSequenceFeatureLocationCoordinateStatus**](V2reportsSequenceFeatureLocationCoordinateStatus.md) |  | [optional] 
+**begin_status** | [**V2reportsSequenceFeatureLocationCoordinateStatus**](V2reportsSequenceFeatureLocationCoordinateStatus.md) |  | [optional] 
+**end_status** | [**V2reportsSequenceFeatureLocationCoordinateStatus**](V2reportsSequenceFeatureLocationCoordinateStatus.md) |  | [optional] 
 **accession** | **str** |  | [optional] 
+**length** | **int** |  | [optional] 
 
 ## Example
 
