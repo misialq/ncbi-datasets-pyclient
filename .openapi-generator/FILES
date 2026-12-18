@@ -781,10 +781,4 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
-test/test_ncbigsupgcolv2_assembly_reference_scope.py
-test/test_ncbigsupgcolv2_genome_publication.py
-test/test_ncbigsupgcolv2_genome_publication_reply.py
-test/test_ncbigsupgcolv2_genome_publication_request.py
-test/test_ncbigsupgcolv2_publication_relation.py
-test/test_ncbigsupgcolv2_publication_source.py
 tox.ini
